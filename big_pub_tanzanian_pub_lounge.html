@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Big Pub — Tanzania's Premier Pub & Lounge | Chipsi Mayai, Drinks & Vibes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       CSS DESIGN TOKENS — OCEAN BLUE, LIQUID GOLD & SUNSET CORAL
+       ========================================================================== */
+    :root {
+      --ocean-deep: #023e8a;
+      --ocean-mid: #0077b6;
+      --ocean-bright: #00a8e8;
+      --gold-base: #d4af37;
+      --gold-bright: #f5cb5c;
+      --coral-flame: #ff6b35;
+      --coral-glow: rgba(255, 107, 53, 0.45);
+      --gold-glow: rgba(245, 203, 92, 0.35);
+      --ocean-glow: rgba(0, 168, 232, 0.35);
+
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+      /* Dark Mode (Default) */
+      --bg-base: #040d18;
+      --bg-surface: rgba(7, 22, 42, 0.72);
+      --bg-surface-strong: rgba(5, 18, 34, 0.88);
+      --bg-card: rgba(9, 28, 52, 0.68);
+      --bg-overlay: rgba(4, 13, 24, 0.76);
+      --text-main: #f1f5f9;
+      --text-muted: #b8cde0;
+      --border-glass: rgba(212, 175, 55, 0.28);
+      --border-subtle: rgba(0, 168, 232, 0.24);
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.48);
+      --nav-bg: rgba(4, 13, 24, 0.82);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #f0f6fc;
+      --bg-surface: rgba(255, 255, 255, 0.78);
+      --bg-surface-strong: rgba(255, 255, 255, 0.94);
+      --bg-card: rgba(255, 255, 255, 0.84);
+      --bg-overlay: rgba(240, 246, 252, 0.76);
+      --text-main: #06213d;
+      --text-muted: #2c4a6b;
+      --border-glass: rgba(2, 62, 138, 0.2);
+      --border-subtle: rgba(212, 175, 55, 0.45);
+      --shadow-card: 0 18px 40px rgba(2, 62, 138, 0.14);
+      --nav-bg: rgba(240, 246, 252, 0.88);
+    }
+
+    /* STRICT MOBILE PERFECTION — NO RIGHT-SIDE BLEED */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* ==========================================================================
+       AUTO-TRANSITIONING TRANSPARENT BACKGROUND SLIDESHOW (KEN BURNS)
+       ========================================================================== */
+    .bg-slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bg-slide {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 2s ease-in-out;
+      will-change: opacity, transform;
+    }
+    .bg-slide.active {
+      opacity: 0.42;
+      animation: kenBurns 12s ease-in-out forwards;
+    }
+    html[data-theme="light"] .bg-slide.active {
+      opacity: 0.24;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.08) translate3d(-1.5%, -1.5%, 0); }
+    }
+    .bg-tint {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(0, 168, 232, 0.18), transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(255, 107, 53, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.14), transparent 50%),
+        var(--bg-overlay);
+      transition: background 0.45s ease;
+    }
+
+    /* Ambient floating golden bokeh */
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bokeh-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-bright), rgba(212, 175, 55, 0) 70%);
+      opacity: 0.35;
+      animation: floatBokeh var(--dur, 14s) ease-in-out infinite;
+    }
+    @keyframes floatBokeh {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.18; }
+      50% { transform: translateY(-45px) translateX(18px) scale(1.25); opacity: 0.48; }
+    }
+
+    /* ==========================================================================
+       UNIQUE CINEMATIC INTRO: TOASTING WINE GLASSES + PARTING CURTAINS
+       ========================================================================== */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: all;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    .intro-overlay.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Left & Right Ocean-Blue & Gold Luxury Curtains */
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 119, 182, 0.22) 0px,
+          rgba(2, 62, 138, 0.08) 18px,
+          rgba(4, 13, 24, 0.88) 38px
+        ),
+        linear-gradient(160deg, #021c3b 0%, #023e8a 45%, #040d18 100%);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 2;
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.75);
+    }
+    .curtain-left {
+      left: 0;
+      border-right: 4px solid var(--gold-bright);
+    }
+    .curtain-right {
+      right: 0;
+      border-left: 4px solid var(--gold-bright);
+    }
+    .intro-overlay.open-curtains .curtain-left {
+      transform: translateX(-102%);
+    }
+    .intro-overlay.open-curtains .curtain-right {
+      transform: translateX(102%);
+    }
+
+    .intro-stage {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .intro-overlay.open-curtains .intro-stage {
+      transform: scale(1.06);
+    }
+    .intro-overlay.reveal-brand .intro-stage {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .toast-scene {
+      position: relative;
+      width: 220px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wine-glass {
+      width: 90px;
+      height: 145px;
+      transform-origin: 50% 90%;
+      will-change: transform;
+    }
+    .wine-glass.left-glass {
+      transform: translateX(-28px) rotate(-18deg);
+      animation: toastLeft 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .wine-glass.right-glass {
+      transform: translateX(28px) rotate(18deg);
+      animation: toastRight 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastLeft {
+      0% { transform: translateX(-52px) rotate(-22deg); opacity: 0; }
+      25% { opacity: 1; }
+      65% { transform: translateX(-18px) rotate(-12deg); }
+      82% { transform: translateX(6px) rotate(14deg); }
+      100% { transform: translateX(2px) rotate(8deg); }
+    }
+    @keyframes toastRight {
+      0% { transform: translateX(52px) rotate(22deg); opacity: 0; }
+      25% { opacity: 1; }
+      65% { transform: translateX(18px) rotate(12deg); }
+      82% { transform: translateX(-6px) rotate(-14deg); }
+      100% { transform: translateX(-2px) rotate(-8deg); }
+    }
+
+    .sparkle-burst {
+      position: absolute;
+      top: 32px;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      transform: translate(-50%, -50%) scale(0);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, var(--gold-bright) 45%, rgba(255, 107, 53, 0) 75%);
+      box-shadow: 0 0 0 0 rgba(245, 203, 92, 0.9);
+      opacity: 0;
+    }
+    .intro-overlay.clink .sparkle-burst {
+      animation: clinkBurst 0.9s ease-out forwards;
+    }
+    @keyframes clinkBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); box-shadow: 0 0 0 0 rgba(245, 203, 92, 0.95); }
+      55% { opacity: 1; transform: translate(-50%, -50%) scale(3.6); box-shadow: 0 0 0 42px rgba(245, 203, 92, 0); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(5.2); box-shadow: 0 0 0 70px rgba(0, 168, 232, 0); }
+    }
+
+    .intro-brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 8vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      background: linear-gradient(110deg, var(--gold-base), #fff6cc, var(--gold-bright), var(--coral-flame), var(--gold-base));
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      transform: translateY(14px);
+      filter: drop-shadow(0 6px 24px rgba(245, 203, 92, 0.45));
+      margin-top: 8px;
+    }
+    .intro-overlay.clink .intro-brand-title {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      animation: goldShimmer 2.5s linear infinite;
+    }
+    .intro-tagline {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0;
+      margin-top: 4px;
+    }
+    .intro-overlay.clink .intro-tagline {
+      opacity: 0.92;
+      transition: opacity 0.6s ease 0.2s;
+    }
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 260% center; }
+    }
+
+    /* ==========================================================================
+       HEADER, CUSTOM SVG LOGO & HAMBURGER MENU
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-glass);
+      transition: padding 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .site-header.scrolled {
+      padding: 8px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .brand-logo-svg {
+      width: 42px;
+      height: 42px;
+      filter: drop-shadow(0 0 10px var(--gold-glow));
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand-btn:hover .brand-logo-svg {
+      transform: scale(1.1) rotate(-4deg);
+    }
+    .brand-logo-svg .shimmer-ring {
+      transform-origin: center;
+      animation: spinSlow 14s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.05;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, var(--gold-bright), var(--ocean-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Desktop inline nav */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .nav-pill:hover {
+      background: rgba(0, 168, 232, 0.16);
+      border-color: var(--border-subtle);
+      color: var(--gold-bright);
+    }
+    .nav-pill.active {
+      background: linear-gradient(135deg, var(--ocean-mid), var(--ocean-deep));
+      border-color: var(--gold-bright);
+      color: #fff;
+      box-shadow: 0 0 18px var(--ocean-glow);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 14px var(--gold-glow);
+      transform: translateY(-1px);
+    }
+
+    /* Animated Hamburger Icon */
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-surface);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+    .hamburger-btn:hover {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+    .ham-line {
+      width: 20px;
+      height: 2.2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--ocean-bright));
+      transition: transform 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.25s ease;
+    }
+    .hamburger-btn.open .ham-line:nth-child(1) {
+      transform: translateY(7.2px) rotate(45deg);
+    }
+    .hamburger-btn.open .ham-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    .hamburger-btn.open .ham-line:nth-child(3) {
+      transform: translateY(-7.2px) rotate(-45deg);
+    }
+
+    /* Slide-in Drawer Navigation */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: rgba(2, 10, 22, 0.65);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(84vw, 330px);
+      z-index: 200;
+      background: var(--bg-surface-strong);
+      border-left: 2px solid var(--gold-base);
+      backdrop-filter: blur(22px);
+      padding: 82px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(104%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+    }
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+    .drawer-link:hover, .drawer-link.active {
+      border-color: var(--gold-bright);
+      background: linear-gradient(135deg, rgba(0, 119, 182, 0.35), rgba(212, 175, 55, 0.22));
+      transform: translateX(-4px);
+    }
+    .drawer-footer {
+      border-top: 1px solid var(--border-glass);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       VIEW SWITCHING & DEDICATED PAGE BREADCRUMB BAR
+       ========================================================================== */
+    .page-view {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      padding-top: 72px;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .page-view.active {
+      display: block;
+      animation: viewEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .subpage-bar {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-base), var(--coral-flame));
+      color: #061322;
+      font-weight: 800;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 22px var(--gold-glow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .back-home-btn:hover {
+      transform: translateX(-3px) translateY(-1px);
+      box-shadow: 0 12px 26px var(--coral-glow);
+    }
+    .quick-jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .jump-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .jump-pill:hover, .jump-pill.active {
+      border-color: var(--ocean-bright);
+      background: var(--ocean-mid);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       SHARED CONTAINERS, TYPOGRAPHY & BUTTONS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .section {
+      padding: 58px 0;
+      position: relative;
+    }
+    .angled-divider {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--ocean-bright), var(--gold-bright), var(--coral-flame), transparent);
+      opacity: 0.7;
+      margin: 8px 0;
+    }
+    .section-header {
+      margin-bottom: 28px;
+      text-align: left;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 107, 53, 0.16);
+      border: 1px solid rgba(255, 107, 53, 0.45);
+      color: var(--coral-flame);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(100deg, var(--gold-bright), var(--text-main) 55%, var(--ocean-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 640px;
+    }
+
+    /* Gold shimmer sweep buttons */
+    .btn-primary, .btn-outline {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-base) 48%, var(--coral-flame) 100%);
+      color: #051324;
+      box-shadow: 0 10px 28px var(--gold-glow);
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+    .btn-primary:hover::after {
+      left: 140%;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 34px var(--coral-glow);
+    }
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--ocean-bright);
+      backdrop-filter: blur(10px);
+    }
+    .btn-outline:hover {
+      background: var(--ocean-mid);
+      color: #fff;
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.from-left { transform: translateX(-28px); }
+    .reveal.from-right { transform: translateX(28px); }
+    .reveal.scale-pop { transform: scale(0.92); }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    /* ==========================================================================
+       HERO SECTION (ASYMMETRICAL EDITORIAL)
+       ========================================================================== */
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 0 48px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(10px);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    .stat-pill.ocean {
+      color: var(--ocean-bright);
+      border-color: var(--border-subtle);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 8.5vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1.06;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+    .hero-title .accent-gold {
+      background: linear-gradient(110deg, var(--gold-bright), #fff0b3, var(--gold-base));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-title .accent-ocean {
+      background: linear-gradient(110deg, var(--ocean-bright), var(--coral-flame));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    /* Asymmetrical Hero Visual Collage */
+    .hero-visual {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .hero-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-glass);
+      box-shadow: var(--shadow-card);
+      min-height: 220px;
+      background: var(--bg-card);
+    }
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s ease;
+    }
+    .hero-card:hover img {
+      transform: scale(1.08);
+    }
+    .hero-card-label {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(4, 13, 24, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 203, 92, 0.35);
+      color: #fff;
+    }
+    .hero-card-label strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--gold-bright);
+    }
+    .hero-card-label span {
+      font-size: 0.76rem;
+      color: #dbeafe;
+    }
+    .hero-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-stack .hero-card {
+      min-height: 145px;
+      flex: 1;
+    }
+
+    /* Animated Scroll-Down Beacon */
+    .scroll-beacon {
+      margin: 26px auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--gold-bright);
+      cursor: pointer;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .mouse-shell {
+      width: 28px;
+      height: 46px;
+      border-radius: 20px;
+      border: 2px solid var(--gold-bright);
+      display: flex;
+      justify-content: center;
+      padding-top: 8px;
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+    .mouse-wheel {
+      width: 4px;
+      height: 9px;
+      border-radius: 4px;
+      background: var(--coral-flame);
+      animation: wheelScroll 1.7s ease-in-out infinite;
+    }
+    @keyframes wheelScroll {
+      0% { transform: translateY(0); opacity: 1; }
+      75% { transform: translateY(15px); opacity: 0.15; }
+      100% { transform: translateY(0); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       HORIZONTAL ANIMATED MARQUEE RIBBON
+       ========================================================================== */
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(90deg, var(--ocean-deep), var(--ocean-mid), #0b325c, var(--ocean-deep));
+      border-top: 1.5px solid var(--gold-base);
+      border-bottom: 1.5px solid var(--gold-base);
+      padding: 13px 0;
+      transform: skewY(-1deg);
+      margin: 12px 0 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeRun 28s linear infinite;
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      padding: 0 26px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .marquee-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral-flame);
+      box-shadow: 0 0 10px var(--coral-flame);
+    }
+    @keyframes marqueeRun {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       BENTO SIGNATURE COMBOS GRID
+       ========================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .bento-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 24px 48px rgba(0, 119, 182, 0.28);
+    }
+    .bento-img-wrap {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+    }
+    .bento-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .bento-card:hover .bento-img-wrap img {
+      transform: scale(1.09);
+    }
+    .price-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--coral-flame));
+      color: #051324;
+      font-weight: 800;
+      font-size: 0.82rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+    .hot-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(2, 62, 138, 0.88);
+      border: 1px solid var(--ocean-bright);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .bento-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .bento-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: var(--gold-bright);
+    }
+    html[data-theme="light"] .bento-body h3 {
+      color: var(--ocean-deep);
+    }
+    .bento-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .bento-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .order-mini-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--coral-flame);
+      background: rgba(255, 107, 53, 0.14);
+      color: var(--coral-flame);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .order-mini-btn:hover {
+      background: var(--coral-flame);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE FILTER MENU
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, var(--ocean-mid), var(--ocean-bright));
+      color: #fff;
+      border-color: var(--gold-bright);
+      box-shadow: 0 6px 18px var(--ocean-glow);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+    .menu-item:hover {
+      border-color: var(--gold-bright);
+      transform: translateX(4px);
+    }
+    .menu-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border-glass);
+    }
+    .menu-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .menu-info-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .menu-info h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .menu-price {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+    html[data-theme="light"] .menu-price {
+      color: var(--coral-flame);
+    }
+    .menu-info p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       GALLERY & LIGHTBOX
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .gallery-tile {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--border-glass);
+      cursor: pointer;
+      background: var(--bg-card);
+    }
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .gallery-tile:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px 10px 10px;
+      background: linear-gradient(transparent, rgba(4, 13, 24, 0.92));
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transform: translateY(4px);
+      transition: transform 0.3s ease;
+    }
+    .gallery-tile:hover .gallery-caption {
+      transform: translateY(0);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(2, 10, 22, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open {
+      display: flex;
+      animation: viewEnter 0.3s ease;
+    }
+    .lightbox-inner {
+      max-width: 780px;
+      width: 100%;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--gold-bright);
+      background: #040d18;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      background: #020812;
+    }
+    .lightbox-bar {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .lightbox-close {
+      background: var(--coral-flame);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       TESTIMONIALS & ABOUT STATS
+       ========================================================================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .review-card {
+      padding: 22px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--ocean-bright);
+    }
+    .stars {
+      color: var(--gold-bright);
+      letter-spacing: 2px;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+    .review-quote {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .author-name {
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-size: 0.9rem;
+    }
+    html[data-theme="light"] .author-name {
+      color: var(--ocean-deep);
+    }
+    .verified-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 168, 232, 0.16);
+      border: 1px solid var(--ocean-bright);
+      color: var(--ocean-bright);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .stat-box {
+      padding: 22px 16px;
+      border-radius: 20px;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(12px);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       CONTACT FORM & UNIQUE CHAMFERED OCTAGON SOCIAL BUTTONS
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .glass-panel {
+      padding: 24px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--gold-bright);
+    }
+    html[data-theme="light"] .form-group label {
+      color: var(--ocean-deep);
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(2, 16, 34, 0.55);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    html[data-theme="light"] .form-control {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+    }
+    .form-control:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px var(--gold-glow);
+    }
+
+    /* UNIQUE CHAMFERED OCTAGON SOCIAL BADGES */
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .octo-btn {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    }
+    .octo-btn:hover {
+      transform: translateY(-6px) rotate(6deg) scale(1.08);
+      filter: brightness(1.15);
+    }
+    .octo-wa { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .octo-tt { background: linear-gradient(135deg, #010101, #fe2c55 60%, #25f4ee); }
+    .octo-ig { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); }
+    .octo-x  { background: linear-gradient(135deg, #111827, #0077b6); }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 9800;
+      background: linear-gradient(135deg, var(--ocean-deep), var(--ocean-mid));
+      border: 1.5px solid var(--gold-bright);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-glass);
+      background: var(--bg-surface-strong);
+      backdrop-filter: blur(18px);
+      padding: 40px 0 28px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .footer-bottom {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & DESKTOP)
+       ========================================================================== */
+    @media (min-width: 720px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .contact-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+    }
+    @media (min-width: 960px) {
+      .desktop-nav {
+        display: flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 44px;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUTO-TRANSITIONING TRANSPARENT BACKGROUND SLIDESHOW -->
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true"></div>
+  <div class="bg-tint" aria-hidden="true"></div>
+  <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
+
+  <!-- UNIQUE LOADING ANIMATION: TOASTING GLASSES + PARTING CURTAINS -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="Big Pub Welcome Intro">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+    <div class="intro-stage">
+      <div class="toast-scene">
+        <!-- Left Wine Glass SVG -->
+        <svg class="wine-glass left-glass" viewBox="0 0 80 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="liqLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f5cb5c"/>
+              <stop offset="55%" stop-color="#ff6b35"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 22 H62 L58 58 C56 76 24 76 22 58 Z" stroke="#f5cb5c" stroke-width="3" fill="rgba(255,255,255,0.08)"/>
+          <path d="M22 44 C30 39 50 49 58 44 L56 58 C54 72 26 72 24 58 Z" fill="url(#liqLeft)"/>
+          <line x1="40" y1="73" x2="40" y2="122" stroke="#f5cb5c" stroke-width="3.5"/>
+          <ellipse cx="40" cy="124" rx="18" ry="5" stroke="#f5cb5c" stroke-width="3" fill="rgba(212,175,55,0.2)"/>
+        </svg>
+        <div class="sparkle-burst"></div>
+        <!-- Right Wine Glass SVG -->
+        <svg class="wine-glass right-glass" viewBox="0 0 80 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="liqRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00a8e8"/>
+              <stop offset="65%" stop-color="#0077b6"/>
+              <stop offset="100%" stop-color="#023e8a"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 22 H62 L58 58 C56 76 24 76 22 58 Z" stroke="#f5cb5c" stroke-width="3" fill="rgba(255,255,255,0.08)"/>
+          <path d="M22 44 C30 49 50 39 58 44 L56 58 C54 72 26 72 24 58 Z" fill="url(#liqRight)"/>
+          <line x1="40" y1="73" x2="40" y2="122" stroke="#f5cb5c" stroke-width="3.5"/>
+          <ellipse cx="40" cy="124" rx="18" ry="5" stroke="#f5cb5c" stroke-width="3" fill="rgba(212,175,55,0.2)"/>
+        </svg>
+      </div>
+      <div class="intro-brand-title">BIG PUB</div>
+      <div class="intro-tagline" data-i18n="intro_tag">Dar es Salaam • Drinks • Delicacies</div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Big Pub Gallery Preview" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">Big Pub</span>
+        <button class="lightbox-close" id="lightboxClose" type="button">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <!-- APP SHELL -->
+  <div class="app-shell">
+    <!-- FIXED HEADER -->
+    <header class="site-header" id="siteHeader">
+      <button class="brand-btn" type="button" onclick="navigateTo('home')" aria-label="Big Pub Home">
+        <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle class="shimmer-ring" cx="32" cy="32" r="29" stroke="url(#goldRingGrad)" stroke-width="2.5" stroke-dasharray="10 6"/>
+          <circle cx="32" cy="32" r="24" fill="#041529" stroke="#00a8e8" stroke-width="1.5"/>
+          <path d="M21 20 L30 22 L27 35 C25 39 19 37 19 33 Z" fill="#f5cb5c" opacity="0.9"/>
+          <path d="M43 20 L34 22 L37 35 C39 39 45 37 45 33 Z" fill="#00a8e8" opacity="0.95"/>
+          <circle cx="32" cy="18" r="2.6" fill="#ff6b35"/>
+          <line x1="23" y1="36" x2="21" y2="46" stroke="#f5cb5c" stroke-width="2"/>
+          <line x1="41" y1="36" x2="43" y2="46" stroke="#f5cb5c" stroke-width="2"/>
+          <defs>
+            <linearGradient id="goldRingGrad" x1="0" y1="0" x2="64" y2="64">
+              <stop offset="0%" stop-color="#f5cb5c"/>
+              <stop offset="50%" stop-color="#00a8e8"/>
+              <stop offset="100%" stop-color="#ff6b35"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-text-wrap">
+          <span class="brand-name">BIG PUB</span>
+          <span class="brand-sub" data-i18n="brand_sub">Dar es Salaam Lounge</span>
+        </div>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <button class="nav-pill active" data-nav="home" onclick="navigateTo('home')" data-i18n="nav_home">Home</button>
+        <button class="nav-pill" data-nav="gallery" onclick="navigateTo('gallery')" data-i18n="nav_gallery">Gallery</button>
+        <button class="nav-pill" data-nav="testimonials" onclick="navigateTo('testimonials')" data-i18n="nav_testimonials">Testimonials</button>
+        <button class="nav-pill" data-nav="about" onclick="navigateTo('about')" data-i18n="nav_about">About</button>
+        <button class="nav-pill" data-nav="contact" onclick="navigateTo('contact')" data-i18n="nav_contact">Contact</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="ctrl-btn" id="langToggleBtn" type="button" onclick="toggleLanguage()" title="Switch Language">
+          <span id="langLabel">SW</span>
+        </button>
+        <button class="ctrl-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()" title="Switch Theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <button class="hamburger-btn" id="hamburgerBtn" type="button" aria-label="Open Menu" onclick="toggleDrawer()">
+          <span class="ham-line"></span>
+          <span class="ham-line"></span>
+          <span class="ham-line"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SLIDE-IN HAMBURGER DRAWER -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+    <aside class="nav-drawer" id="navDrawer" aria-label="Mobile Navigation Drawer">
+      <div class="drawer-links">
+        <button class="drawer-link active" data-nav="home" onclick="navigateTo('home')"><span data-i18n="nav_home">Home</span><span>→</span></button>
+        <button class="drawer-link" data-nav="gallery" onclick="navigateTo('gallery')"><span data-i18n="nav_gallery">Gallery</span><span>→</span></button>
+        <button class="drawer-link" data-nav="testimonials" onclick="navigateTo('testimonials')"><span data-i18n="nav_testimonials">Testimonials</span><span>→</span></button>
+        <button class="drawer-link" data-nav="about" onclick="navigateTo('about')"><span data-i18n="nav_about">About</span><span>→</span></button>
+        <button class="drawer-link" data-nav="contact" onclick="navigateTo('contact')"><span data-i18n="nav_contact">Contact</span><span>→</span></button>
+      </div>
+      <div class="drawer-footer">
+        <button class="btn-outline" type="button" onclick="replayIntro(); closeDrawer();" style="width:100%;" data-i18n="replay_intro">🥂 Replay Intro</button>
+        <p style="font-size:0.78rem; color:var(--text-muted); text-align:center;">Kurasini • Dar es Salaam, Tanzania</p>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         PAGE 1: HOME (CONTENT-PACKED LONG SCROLL EXPERIENCE)
+         ====================================================================== -->
+    <main class="page-view active" id="view-home">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="reveal from-left">
+              <div class="hero-badge-row">
+                <span class="stat-pill">★ 4.9 Dar es Salaam</span>
+                <span class="stat-pill ocean" data-i18n="hero_pill">Open Daily 12:00 – Late</span>
+              </div>
+              <h1 class="hero-title">
+                <span class="accent-gold">BIG PUB</span><br />
+                <span data-i18n="hero_line2">Cold Drinks.</span><br />
+                <span class="accent-ocean" data-i18n="hero_line3">Hot Plates.</span>
+              </h1>
+              <p class="hero-desc" data-i18n="hero_desc">
+                Tanzania's electric pub & lounge serving crispy Chipsi Mayai, juicy Chipsi Kuku, Nyama Choma platters, ice-cold sodas, and golden nightlife pours right in Dar es Salaam.
+              </p>
+              <div class="hero-cta-row">
+                <button class="btn-primary" type="button" onclick="document.getElementById('signature-section').scrollIntoView({behavior:'smooth'})" data-i18n="cta_explore">Explore Menu</button>
+                <button class="btn-outline" type="button" onclick="navigateTo('contact')" data-i18n="cta_book">Book a Table</button>
+              </div>
+            </div>
+
+            <div class="hero-visual reveal scale-pop">
+              <div class="hero-card">
+                <img data-cat="chipsi" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80" alt="Golden Chipsi Mayai" />
+                <div class="hero-card-label">
+                  <strong data-i18n="hcard1_t">Chipsi Mayai Special</strong>
+                  <span data-i18n="hcard1_s">Crispy golden fries & farm eggs</span>
+                </div>
+              </div>
+              <div class="hero-stack">
+                <div class="hero-card">
+                  <img data-cat="drinks" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=80" alt="Craft Cocktails" />
+                  <div class="hero-card-label">
+                    <strong data-i18n="hcard2_t">Ocean Breeze</strong>
+                    <span>7,000 TZS</span>
+                  </div>
+                </div>
+                <div class="hero-card">
+                  <img data-cat="chicken" src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80" alt="Crispy Kuku" />
+                  <div class="hero-card-label">
+                    <strong data-i18n="hcard3_t">Chipsi Kuku</strong>
+                    <span>10,000 TZS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="scroll-beacon" type="button" onclick="document.getElementById('signature-section').scrollIntoView({behavior:'smooth'})">
+            <span class="mouse-shell"><span class="mouse-wheel"></span></span>
+            <span data-i18n="scroll_down">Scroll Down</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- MARQUEE RIBBON -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item">CHIPSI MAYAI <span class="marquee-dot"></span> KUKU CHOMA <span class="marquee-dot"></span> COLD SODAS <span class="marquee-dot"></span> SIGNATURE COCKTAILS <span class="marquee-dot"></span> LIVE VIBES <span class="marquee-dot"></span> BIG PUB <span class="marquee-dot"></span></span>
+          <span class="marquee-item">CHIPSI MAYAI <span class="marquee-dot"></span> KUKU CHOMA <span class="marquee-dot"></span> COLD SODAS <span class="marquee-dot"></span> SIGNATURE COCKTAILS <span class="marquee-dot"></span> LIVE VIBES <span class="marquee-dot"></span> BIG PUB <span class="marquee-dot"></span></span>
+        </div>
+      </div>
+
+      <!-- SIGNATURE COMBOS BENTO GRID -->
+      <section class="section" id="signature-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker" data-i18n="sig_kicker">House Favorites</span>
+            <h2 class="section-title" data-i18n="sig_title">Signature Combos</h2>
+            <p class="section-subtitle" data-i18n="sig_sub">Freshly fried to order, paired with chilled sodas or ice-cold bar pours.</p>
+          </div>
+
+          <div class="bento-grid" id="bentoGrid"></div>
+        </div>
+      </section>
+
+      <div class="container"><div class="angled-divider"></div></div>
+
+      <!-- INTERACTIVE DRINK & FOOD FILTER MENU -->
+      <section class="section" id="menu-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker" data-i18n="menu_kicker">Full Price List (TZS)</span>
+            <h2 class="section-title" data-i18n="menu_title">Food & Drinks Menu</h2>
+          </div>
+
+          <div class="filter-bar reveal" id="menuFilterBar">
+            <button class="filter-btn active" data-filter="all" onclick="filterMenu('all')" data-i18n="flt_all">All</button>
+            <button class="filter-btn" data-filter="food" onclick="filterMenu('food')" data-i18n="flt_food">Tanzanian Food</button>
+            <button class="filter-btn" data-filter="soda" onclick="filterMenu('soda')" data-i18n="flt_soda">Sodas & Mocktails</button>
+            <button class="filter-btn" data-filter="bar" onclick="filterMenu('bar')" data-i18n="flt_bar">Cocktails & Beers</button>
+          </div>
+
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+      </section>
+
+      <div class="container"><div class="angled-divider"></div></div>
+
+      <!-- MINI GALLERY PREVIEW -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker" data-i18n="gal_kicker">Big Pub Moments</span>
+            <h2 class="section-title" data-i18n="gal_preview_title">Vibe & Gallery Preview</h2>
+          </div>
+          <div class="gallery-grid reveal" id="homeGalleryPreview"></div>
+          <div style="margin-top:22px; text-align:center;">
+            <button class="btn-outline" type="button" onclick="navigateTo('gallery')" data-i18n="view_full_gallery">Open Full Gallery →</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="container"><div class="angled-divider"></div></div>
+
+      <!-- FEATURED TESTIMONIALS PREVIEW -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker" data-i18n="test_kicker">Guest Love</span>
+            <h2 class="section-title" data-i18n="test_preview_title">What Dar Says</h2>
+          </div>
+          <div class="reviews-grid reveal" id="homeReviewsPreview"></div>
+          <div style="margin-top:22px; text-align:center;">
+            <button class="btn-outline" type="button" onclick="navigateTo('testimonials')" data-i18n="read_all_reviews">Read All Reviews →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         PAGE 2: DEDICATED GALLERY
+         ====================================================================== -->
+    <section class="page-view" id="view-gallery">
+      <div class="subpage-bar">
+        <button class="back-home-btn" type="button" onclick="navigateTo('home')" data-i18n="back_home">← Back to Home</button>
+        <div class="quick-jump-pills">
+          <button class="jump-pill active" onclick="navigateTo('gallery')" data-i18n="nav_gallery">Gallery</button>
+          <button class="jump-pill" onclick="navigateTo('testimonials')" data-i18n="nav_testimonials">Testimonials</button>
+          <button class="jump-pill" onclick="navigateTo('about')" data-i18n="nav_about">About</button>
+          <button class="jump-pill" onclick="navigateTo('contact')" data-i18n="nav_contact">Contact</button>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker" data-i18n="gal_kicker">Big Pub Moments</span>
+            <h2 class="section-title" data-i18n="nav_gallery">Gallery</h2>
+            <p class="section-subtitle" data-i18n="gal_sub">Tap any photo to open the full-screen lightbox view.</p>
+          </div>
+          <div class="filter-bar" id="galleryFilterBar">
+            <button class="filter-btn active" onclick="filterGallery('all', this)" data-i18n="flt_all">All</button>
+            <button class="filter-btn" onclick="filterGallery('food', this)" data-i18n="gal_food">Food & Delicacies</button>
+            <button class="filter-btn" onclick="filterGallery('drinks', this)" data-i18n="gal_drinks">Drinks & Bar</button>
+            <button class="filter-btn" onclick="filterGallery('vibe', this)" data-i18n="gal_vibe">Nightlife Vibes</button>
+          </div>
+          <div class="gallery-grid" id="fullGalleryGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 3: DEDICATED TESTIMONIALS
+         ====================================================================== -->
+    <section class="page-view" id="view-testimonials">
+      <div class="subpage-bar">
+        <button class="back-home-btn" type="button" onclick="navigateTo('home')" data-i18n="back_home">← Back to Home</button>
+        <div class="quick-jump-pills">
+          <button class="jump-pill" onclick="navigateTo('gallery')" data-i18n="nav_gallery">Gallery</button>
+          <button class="jump-pill active" onclick="navigateTo('testimonials')" data-i18n="nav_testimonials">Testimonials</button>
+          <button class="jump-pill" onclick="navigateTo('about')" data-i18n="nav_about">About</button>
+          <button class="jump-pill" onclick="navigateTo('contact')" data-i18n="nav_contact">Contact</button>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker" data-i18n="test_kicker">Guest Love</span>
+            <h2 class="section-title" data-i18n="nav_testimonials">Testimonials</h2>
+            <p class="section-subtitle" data-i18n="test_sub">Real voices from regulars who love our food, cold pours, and electric evenings.</p>
+          </div>
+          <div class="reviews-grid" id="fullReviewsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 4: DEDICATED ABOUT
+         ====================================================================== -->
+    <section class="page-view" id="view-about">
+      <div class="subpage-bar">
+        <button class="back-home-btn" type="button" onclick="navigateTo('home')" data-i18n="back_home">← Back to Home</button>
+        <div class="quick-jump-pills">
+          <button class="jump-pill" onclick="navigateTo('gallery')" data-i18n="nav_gallery">Gallery</button>
+          <button class="jump-pill" onclick="navigateTo('testimonials')" data-i18n="nav_testimonials">Testimonials</button>
+          <button class="jump-pill active" onclick="navigateTo('about')" data-i18n="nav_about">About</button>
+          <button class="jump-pill" onclick="navigateTo('contact')" data-i18n="nav_contact">Contact</button>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker" data-i18n="about_kicker">Our Story</span>
+            <h2 class="section-title" data-i18n="about_title">Crafted in Dar es Salaam</h2>
+          </div>
+
+          <div class="glass-panel">
+            <p style="font-size:1.05rem; margin-bottom:14px;" data-i18n="about_p1">
+              Big Pub was born from a simple promise: combine the warmth of Tanzanian hospitality, the unmistakable crunch of fresh Chipsi Mayai and Chipsi Kuku, and ice-cold drinks served under ocean-blue & golden lights.
+            </p>
+            <p style="color:var(--text-muted);" data-i18n="about_p2">
+              Every potato is hand-cut daily, every egg comes fresh from local farms, and our secret spice marinade gives our Kuku Choma and Nyama Choma that smoky street-corner magic elevated to lounge comfort.
+            </p>
+          </div>
+
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-box">
+              <div class="stat-num" data-target="15000">15,000+</div>
+              <div class="stat-label" data-i18n="stat_guests">Happy Guests</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" data-target="28">28+</div>
+              <div class="stat-label" data-i18n="stat_dishes">Signature Dishes</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" data-target="45">45+</div>
+              <div class="stat-label" data-i18n="stat_drinks">Ice-Cold Drinks</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">03:00</div>
+              <div class="stat-label" data-i18n="stat_hours">Late Night Close</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 5: DEDICATED CONTACT
+         ====================================================================== -->
+    <section class="page-view" id="view-contact">
+      <div class="subpage-bar">
+        <button class="back-home-btn" type="button" onclick="navigateTo('home')" data-i18n="back_home">← Back to Home</button>
+        <div class="quick-jump-pills">
+          <button class="jump-pill" onclick="navigateTo('gallery')" data-i18n="nav_gallery">Gallery</button>
+          <button class="jump-pill" onclick="navigateTo('testimonials')" data-i18n="nav_testimonials">Testimonials</button>
+          <button class="jump-pill" onclick="navigateTo('about')" data-i18n="nav_about">About</button>
+          <button class="jump-pill active" onclick="navigateTo('contact')" data-i18n="nav_contact">Contact</button>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker" data-i18n="contact_kicker">Book or Order</span>
+            <h2 class="section-title" data-i18n="nav_contact">Contact Big Pub</h2>
+          </div>
+
+          <div class="contact-grid">
+            <form class="glass-panel" id="bookingForm" onsubmit="handleBooking(event)">
+              <div class="form-group">
+                <label for="custName" data-i18n="lbl_name">Your Name</label>
+                <input class="form-control" id="custName" type="text" required placeholder="e.g. Baraka J." />
+              </div>
+              <div class="form-group">
+                <label for="custPhone" data-i18n="lbl_phone">Phone / WhatsApp</label>
+                <input class="form-control" id="custPhone" type="tel" required placeholder="+255 7XX XXX XXX" />
+              </div>
+              <div class="form-group">
+                <label for="custOrder" data-i18n="lbl_order">Table or Order Details</label>
+                <textarea class="form-control" id="custOrder" rows="3" required placeholder="2x Chipsi Mayai + Soda Combo, Table for 4 at 8 PM"></textarea>
+              </div>
+              <button class="btn-primary" type="submit" style="width:100%;" data-i18n="btn_send_wa">Send via WhatsApp</button>
+            </form>
+
+            <div class="glass-panel">
+              <h3 style="font-family:var(--font-display); color:var(--gold-bright); margin-bottom:10px;" data-i18n="loc_title">Find Us</h3>
+              <p style="margin-bottom:8px;">📍 Kurasini, Dar es Salaam, Tanzania</p>
+              <p style="margin-bottom:8px;">🕒 Daily: 12:00 PM – 03:00 AM</p>
+              <p style="margin-bottom:18px;">📞 +255 700 000 000</p>
+              <h4 style="font-size:0.9rem; color:var(--ocean-bright); margin-bottom:6px;" data-i18n="follow_us">Connect With Us</h4>
+              <div class="social-row">
+                <a class="octo-btn octo-wa" href="https://wa.me/255700000000" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.12-1.54A9.9 9.9 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11a16.4 16.4 0 0 1-1.66-.61c-2.92-1.26-4.82-4.2-4.96-4.4-.15-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .9 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.65-.15.27.1 1.68.8 1.97.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+                </a>
+                <a class="octo-btn octo-tt" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.14 15.7a6.34 6.34 0 0 0 10.82 4.48 6.27 6.27 0 0 0 1.86-4.48V8.73a8.28 8.28 0 0 0 4.84 1.56V6.84a4.84 4.84 0 0 1-1.07-.15Z"/></svg>
+                </a>
+                <a class="octo-btn octo-ig" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+                </a>
+                <a class="octo-btn octo-x" href="https://x.com" target="_blank" rel="noopener" aria-label="X" title="X">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand-name" style="font-size:1.4rem; margin-bottom:8px;">BIG PUB</div>
+            <p style="font-size:0.88rem; color:var(--text-muted); max-width:320px;" data-i18n="footer_desc">
+              Dar es Salaam's home of golden Chipsi Mayai, crispy Kuku Choma, ice-cold sodas, and unforgettable nights.
+            </p>
+          </div>
+          <div>
+            <h4 style="color:var(--gold-bright); margin-bottom:10px;" data-i18n="footer_links">Quick Links</h4>
+            <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+              <button class="nav-pill" style="padding:4px 0;" onclick="navigateTo('home')" data-i18n="nav_home">Home</button>
+              <button class="nav-pill" style="padding:4px 0;" onclick="navigateTo('gallery')" data-i18n="nav_gallery">Gallery</button>
+              <button class="nav-pill" style="padding:4px 0;" onclick="navigateTo('testimonials')" data-i18n="nav_testimonials">Testimonials</button>
+              <button class="nav-pill" style="padding:4px 0;" onclick="navigateTo('about')" data-i18n="nav_about">About</button>
+            </div>
+          </div>
+          <div>
+            <h4 style="color:var(--gold-bright); margin-bottom:10px;" data-i18n="follow_us">Connect With Us</h4>
+            <div class="social-row">
+              <a class="octo-btn octo-wa" href="https://wa.me/255700000000" target="_blank" rel="noopener" aria-label="WhatsApp" style="width:44px;height:44px;">WA</a>
+              <a class="octo-btn octo-tt" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" style="width:44px;height:44px;">TT</a>
+              <a class="octo-btn octo-ig" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" style="width:44px;height:44px;">IG</a>
+              <a class="octo-btn octo-x" href="https://x.com" target="_blank" rel="noopener" aria-label="X" style="width:44px;height:44px;">X</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Big Pub — Dar es Salaam, Tanzania.</span>
+          <button class="ctrl-btn" type="button" onclick="replayIntro()" data-i18n="replay_intro">🥂 Replay Intro</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. BULLETPROOF IMAGE FALLBACK SYSTEM (BACKUP URL -> CUSTOM SVG DATA-URI)
+       ========================================================================== */
+    const BACKUP_URLS = {
+      chipsi: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=800&q=80",
+      chicken: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80",
+      drinks: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
+      soda: "https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=800&q=80",
+      grill: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80",
+      vibe: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80"
+    };
+
+    function createSvgFallback(title) {
+      const safeTitle = (title || "Big Pub").replace(/[<>&"']/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#023e8a"/>
+            <stop offset="100%" stop-color="#040d18"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="400" fill="url(#bg)"/>
+        <circle cx="300" cy="175" r="78" fill="none" stroke="#f5cb5c" stroke-width="4" stroke-dasharray="10 6"/>
+        <text x="300" y="188" text-anchor="middle" fill="#f5cb5c" font-family="Georgia, serif" font-size="38" font-weight="bold">BIG PUB</text>
+        <text x="300" y="295" text-anchor="middle" fill="#00a8e8" font-family="Arial, sans-serif" font-size="22" font-weight="bold">${safeTitle}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function attachFallback(img) {
+      if (!img || img.dataset.fallbackBound) return;
+      img.dataset.fallbackBound = "1";
+      img.addEventListener("error", function () {
+        const step = Number(img.dataset.fallbackStep || "0");
+        const cat = img.dataset.cat || "vibe";
+        if (step === 0 && BACKUP_URLS[cat]) {
+          img.dataset.fallbackStep = "1";
+          img.src = BACKUP_URLS[cat];
+        } else {
+          img.dataset.fallbackStep = "2";
+          img.src = createSvgFallback(img.alt);
+        }
+      });
+    }
+
+    /* ==========================================================================
+       2. AUTO-TRANSITIONING BACKGROUND SLIDESHOW
+       ========================================================================== */
+    const BG_IMAGES = [
+      "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=70",
+      "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=70",
+      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1400&q=70",
+      "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1400&q=70"
+    ];
+
+    function initBackgroundSlideshow() {
+      const container = document.getElementById("bgSlideshow");
+      BG_IMAGES.forEach((url, i) => {
+        const div = document.createElement("div");
+        div.className = "bg-slide" + (i === 0 ? " active" : "");
+        div.style.backgroundImage = `url('${url}')`;
+        container.appendChild(div);
+      });
+      let idx = 0;
+      setInterval(() => {
+        const slides = container.querySelectorAll(".bg-slide");
+        slides[idx].classList.remove("active");
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add("active");
+      }, 6000);
+    }
+
+    function initBokeh() {
+      const layer = document.getElementById("bokehLayer");
+      for (let i = 0; i < 14; i++) {
+        const dot = document.createElement("div");
+        dot.className = "bokeh-dot";
+        const size = 18 + Math.random() * 44;
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.left = Math.random() * 100 + "%";
+        dot.style.top = Math.random() * 100 + "%";
+        dot.style.setProperty("--dur", (10 + Math.random() * 10) + "s");
+        dot.style.animationDelay = (-Math.random() * 10) + "s";
+        layer.appendChild(dot);
+      }
+    }
+
+    /* ==========================================================================
+       3. UNIQUE INTRO ANIMATION (TOASTING GLASSES + CURTAIN REVEAL)
+       ========================================================================== */
+    function runIntro() {
+      const overlay = document.getElementById("introOverlay");
+      overlay.classList.remove("done", "clink", "open-curtains", "reveal-brand");
+      void overlay.offsetWidth;
+      setTimeout(() => overlay.classList.add("clink"), 1300);
+      setTimeout(() => overlay.classList.add("open-curtains"), 2250);
+      setTimeout(() => overlay.classList.add("reveal-brand"), 2950);
+      setTimeout(() => overlay.classList.add("done"), 3600);
+    }
+    function replayIntro() { runIntro(); }
+
+    /* ==========================================================================
+       4. TRANSLATIONS (ENGLISH | KISWAHILI)
+       ========================================================================== */
+    let currentLang = "en";
+    const I18N = {
+      en: {
+        brand_sub: "Dar es Salaam Lounge",
+        intro_tag: "Dar es Salaam • Drinks • Delicacies",
+        nav_home: "Home", nav_gallery: "Gallery", nav_testimonials: "Testimonials",
+        nav_about: "About", nav_contact: "Contact",
+        replay_intro: "🥂 Replay Intro",
+        hero_pill: "Open Daily 12:00 – Late",
+        hero_line2: "Cold Drinks.", hero_line3: "Hot Plates.",
+        hero_desc: "Tanzania's electric pub & lounge serving crispy Chipsi Mayai, juicy Chipsi Kuku, Nyama Choma platters, ice-cold sodas, and golden nightlife pours right in Dar es Salaam.",
+        cta_explore: "Explore Menu", cta_book: "Book a Table",
+        hcard1_t: "Chipsi Mayai Special", hcard1_s: "Crispy golden fries & farm eggs",
+        hcard2_t: "Ocean Breeze", hcard3_t: "Chipsi Kuku",
+        scroll_down: "Scroll Down",
+        sig_kicker: "House Favorites", sig_title: "Signature Combos",
+        sig_sub: "Freshly fried to order, paired with chilled sodas or ice-cold bar pours.",
+        menu_kicker: "Full Price List (TZS)", menu_title: "Food & Drinks Menu",
+        flt_all: "All", flt_food: "Tanzanian Food", flt_soda: "Sodas & Mocktails", flt_bar: "Cocktails & Beers",
+        gal_kicker: "Big Pub Moments", gal_preview_title: "Vibe & Gallery Preview",
+        gal_sub: "Tap any photo to open the full-screen lightbox view.",
+        gal_food: "Food & Delicacies", gal_drinks: "Drinks & Bar", gal_vibe: "Nightlife Vibes",
+        view_full_gallery: "Open Full Gallery →",
+        test_kicker: "Guest Love", test_preview_title: "What Dar Says",
+        test_sub: "Real voices from regulars who love our food, cold pours, and electric evenings.",
+        read_all_reviews: "Read All Reviews →",
+        back_home: "← Back to Home",
+        about_kicker: "Our Story", about_title: "Crafted in Dar es Salaam",
+        about_p1: "Big Pub was born from a simple promise: combine the warmth of Tanzanian hospitality, the unmistakable crunch of fresh Chipsi Mayai and Chipsi Kuku, and ice-cold drinks served under ocean-blue & golden lights.",
+        about_p2: "Every potato is hand-cut daily, every egg comes fresh from local farms, and our secret spice marinade gives our Kuku Choma and Nyama Choma that smoky street-corner magic elevated to lounge comfort.",
+        stat_guests: "Happy Guests", stat_dishes: "Signature Dishes", stat_drinks: "Ice-Cold Drinks", stat_hours: "Late Night Close",
+        contact_kicker: "Book or Order", lbl_name: "Your Name", lbl_phone: "Phone / WhatsApp",
+        lbl_order: "Table or Order Details", btn_send_wa: "Send via WhatsApp",
+        loc_title: "Find Us", follow_us: "Connect With Us",
+        footer_desc: "Dar es Salaam's home of golden Chipsi Mayai, crispy Kuku Choma, ice-cold sodas, and unforgettable nights.",
+        footer_links: "Quick Links",
+        order_btn: "Order"
+      },
+      sw: {
+        brand_sub: "Baa na Sebule Dar",
+        intro_tag: "Dar es Salaam • Vinywaji • Vyakula",
+        nav_home: "Nyumbani", nav_gallery: "Picha", nav_testimonials: "Maoni",
+        nav_about: "Kuhusu", nav_contact: "Wasiliana",
+        replay_intro: "🥂 Rudia Utangulizi",
+        hero_pill: "Wazi Kila Siku 12:00 – Usiku",
+        hero_line2: "Vinywaji Baridi.", hero_line3: "Chakula Moto.",
+        hero_desc: "Baa na sebule ya kisasa Tanzania inayotoa Chipsi Mayai tamu, Chipsi Kuku, Nyama Choma, soda baridi sana, na vinywaji vya usiku jijini Dar es Salaam.",
+        cta_explore: "Tazama Menyu", cta_book: "Weka Meza",
+        hcard1_t: "Chipsi Mayai Maalum", hcard1_s: "Viazi crispy & mayai mabichi",
+        hcard2_t: "Ocean Breeze", hcard3_t: "Chipsi Kuku",
+        scroll_down: "Shuka Chini",
+        sig_kicker: "Vinavyopendwa Zaidi", sig_title: "Kombo Maalum",
+        sig_sub: "Vinakaangwa ukiagiza, pamoja na soda baridi au vinywaji vya baa.",
+        menu_kicker: "Orodha ya Bei (TZS)", menu_title: "Menyu ya Chakula & Vinywaji",
+        flt_all: "Zote", flt_food: "Vyakula vya Kitanzania", flt_soda: "Soda & Mocktails", flt_bar: "Kinywaji & Bia",
+        gal_kicker: "Matukio ya Big Pub", gal_preview_title: "Muonekano wa Picha",
+        gal_sub: "Gusa picha yoyote kuiona kwa ukubwa kamili.",
+        gal_food: "Chakula & Vitafunwa", gal_drinks: "Vinywaji & Baa", gal_vibe: "Mandhari ya Usiku",
+        view_full_gallery: "Fungua Picha Zote →",
+        test_kicker: "Upendo wa Wageni", test_preview_title: "Dar Inasemaje",
+        test_sub: "Maoni ya kweli kutoka kwa wateja wetu wanaopenda chakula na burudani.",
+        read_all_reviews: "Soma Maoni Yote →",
+        back_home: "← Rudi Nyumbani",
+        about_kicker: "Historia Yetu", about_title: "Imejengwa Dar es Salaam",
+        about_p1: "Big Pub ilianzishwa kwa ahadi rahisi: kuunganisha ukarimu wa Kitanzania, utamu wa Chipsi Mayai na Chipsi Kuku, na vinywaji baridi chini ya taa za bluu na dhahabu.",
+        about_p2: "Kila kiazi kinakatwa kila siku, mayai yanatoka mashambani, na viungo vyetu vya siri vinafanya Kuku Choma na Nyama Choma viwe na ladha ya kipekee.",
+        stat_guests: "Wageni Wenye Furaha", stat_dishes: "Vyakula Maalum", stat_drinks: "Vinywaji Baridi", stat_hours: "Kufunga Usiku",
+        contact_kicker: "Weka Meza au Agiza", lbl_name: "Jina Lako", lbl_phone: "Simu / WhatsApp",
+        lbl_order: "Maelezo ya Meza au Oda", btn_send_wa: "Tuma kwa WhatsApp",
+        loc_title: "Mahali Tulipo", follow_us: "Tufuate Mitandaoni",
+        footer_desc: "Nyumbani kwa Chipsi Mayai za dhahabu, Kuku Choma, soda baridi, na usiku usiosahaulika Dar es Salaam.",
+        footer_links: "Viungo vya Haraka",
+        order_btn: "Agiza"
+      }
+    };
+
+    function applyLanguage() {
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("langLabel").textContent = currentLang === "en" ? "SW" : "EN";
+      renderBento();
+      renderMenu(currentMenuFilter);
+    }
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "sw" : "en";
+      applyLanguage();
+      showToast(currentLang === "sw" ? "Lugha imebadilika kwenda Kiswahili" : "Language switched to English");
+    }
+
+    /* ==========================================================================
+       5. DARK / LIGHT THEME TOGGLE
+       ========================================================================== */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
+    }
+
+    /* ==========================================================================
+       6. DATA: SIGNATURE COMBOS, MENU, GALLERY, TESTIMONIALS
+       ========================================================================== */
+    const COMBOS = [
+      { title: "Chipsi Mayai + Soda", price: "6,500 TZS", tag: "Best Seller", cat: "chipsi", descEn: "Crispy Tanzanian fries omelette paired with ice-cold soda & kachumbari.", descSw: "Chipsi mayai crispy pamoja na soda baridi na kachumbari.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80" },
+      { title: "Chipsi Kuku Special", price: "10,000 TZS", tag: "Hot Grill", cat: "chicken", descEn: "Golden fried chicken quarter with spiced fries and tangy pili-pili dip.", descSw: "Kuku wa kukaanga na chipsi zenye viungo na pili-pili.", img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80" },
+      { title: "Nyama Choma Platter", price: "18,000 TZS", tag: "Group Pick", cat: "grill", descEn: "Smoky roasted beef strips served with fries, roasted banana & fresh salsa.", descSw: "Nyama choma laini na chipsi, ndizi choma na kachumbari.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" },
+      { title: "Crispy Wings & Fries", price: "11,500 TZS", tag: "Spicy Gold", cat: "chicken", descEn: "Six flame-glazed wings tossed in our secret Dar coral-spice sauce.", descSw: "Mabawa sita ya kuku yenye ladha ya pili-pili na asali.", img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80" },
+      { title: "Cold Sodas & Mocktails", price: "2,000 TZS", tag: "Ice Cold", cat: "soda", descEn: "Chilled Coca-Cola, Fanta, Sprite, Stoney Tangawizi & fresh passion fizz.", descSw: "Soda baridi sana na vinywaji vya matunda mabichi.", img: "https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=800&q=80" },
+      { title: "Ocean Gold Cocktails", price: "8,000 TZS", tag: "Nightlife", cat: "drinks", descEn: "Signature blue lagoon & golden sunset cocktails crafted at the bar.", descSw: "Cocktails maalum za rangi ya bahari na dhahabu.", img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    const MENU_ITEMS = [
+      { cat: "food", name: "Chipsi Mayai Plain", price: "4,500 TZS", imgCat: "chipsi", descEn: "Golden fries folded in two fresh farm eggs.", descSw: "Chipsi kavu na mayai mawili mabichi.", img: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=300&q=75" },
+      { cat: "food", name: "Chipsi Kuku (1/4)", price: "9,500 TZS", imgCat: "chicken", descEn: "Crispy marinated chicken & hot salted fries.", descSw: "Kuku robo na chipsi moto zenye chumvi.", img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=300&q=75" },
+      { cat: "food", name: "Mishkaki Skewers (4)", price: "8,000 TZS", imgCat: "grill", descEn: "Char-grilled spiced beef skewers.", descSw: "Mishkaki minne ya nyama ya ng'ombe.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=300&q=75" },
+      { cat: "food", name: "Chipsi Zege Supreme", price: "6,000 TZS", imgCat: "chipsi", descEn: "Extra crispy chipsi mayai with sausage bits.", descSw: "Chipsi mayai na vipande vya soseji.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=75" },
+      { cat: "soda", name: "Chilled Soda (350ml)", price: "1,500 TZS", imgCat: "soda", descEn: "Coke, Fanta Orange, Sprite or Stoney.", descSw: "Coke, Fanta, Sprite au Stoney baridi.", img: "https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=300&q=75" },
+      { cat: "soda", name: "Passion Citrus Splash", price: "4,500 TZS", imgCat: "drinks", descEn: "Fresh passion juice, mint & sparkling soda.", descSw: "Juisi ya passion, mnanaa na soda.", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=300&q=75" },
+      { cat: "bar", name: "Big Pub Blue Lagoon", price: "8,500 TZS", imgCat: "drinks", descEn: "Signature ocean-blue citrus cocktail.", descSw: "Cocktail maalum ya bluu yenye limao.", img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=300&q=75" },
+      { cat: "bar", name: "Local Ice-Cold Beer", price: "3,500 TZS", imgCat: "vibe", descEn: "Kilimanjaro, Safari or Serengeti chilled.", descSw: "Kilimanjaro, Safari au Serengeti baridi.", img: "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=300&q=75" }
+    ];
+
+    const GALLERY_ITEMS = [
+      { cat: "food", title: "Golden Chipsi Mayai", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80" },
+      { cat: "drinks", title: "Signature Ocean Cocktails", img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" },
+      { cat: "food", title: "Crispy Kuku Choma", img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80" },
+      { cat: "vibe", title: "Late Night Lounge Glow", img: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80" },
+      { cat: "food", title: "Smoky Nyama Choma", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" },
+      { cat: "drinks", title: "Ice-Cold Sodas & Bar", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    const REVIEWS = [
+      { name: "Baraka M.", role: "Kurasini", stars: "★★★★★", text: "The Chipsi Mayai + Soda combo here is undefeated. Crispy every single time and the drinks stay ice-cold." },
+      { name: "Neema K.", role: "Kigamboni", stars: "★★★★★", text: "Love the ocean-blue lighting and golden vibe! Best place to chill with friends after work in Dar." },
+      { name: "Juma S.", role: "Temeke", stars: "★★★★★", text: "Nyama Choma is tender, well-spiced, and fast service. Zero stress, just pure good music and food." },
+      { name: "Amina H.", role: "Upanga", stars: "★★★★★", text: "Finally a pub with clean mocktails, great sodas, AND amazing late-night snacks all in one spot." }
+    ];
+
+    let currentMenuFilter = "all";
+
+    function renderBento() {
+      const grid = document.getElementById("bentoGrid");
+      grid.innerHTML = COMBOS.map((c) => `
+        <article class="bento-card reveal visible">
+          <div class="bento-img-wrap">
+            <img data-cat="${c.cat}" src="${c.img}" alt="${c.title}" />
+            <span class="hot-badge">${c.tag}</span>
+            <span class="price-tag">${c.price}</span>
+          </div>
+          <div class="bento-body">
+            <h3>${c.title}</h3>
+            <p>${currentLang === "en" ? c.descEn : c.descSw}</p>
+            <div class="bento-footer">
+              <span style="font-size:0.76rem; color:var(--ocean-bright); font-weight:700;">Big Pub Special</span>
+              <button class="order-mini-btn" type="button" onclick="quickOrder('${c.title}')">${I18N[currentLang].order_btn}</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      grid.querySelectorAll("img").forEach(attachFallback);
+    }
+
+    function renderMenu(filter) {
+      currentMenuFilter = filter;
+      const list = filter === "all" ? MENU_ITEMS : MENU_ITEMS.filter((i) => i.cat === filter);
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = list.map((m) => `
+        <div class="menu-item">
+          <img class="menu-thumb" data-cat="${m.imgCat}" src="${m.img}" alt="${m.name}" />
+          <div class="menu-info">
+            <div class="menu-info-top">
+              <h4>${m.name}</h4>
+              <span class="menu-price">${m.price}</span>
+            </div>
+            <p>${currentLang === "en" ? m.descEn : m.descSw}</p>
+          </div>
+        </div>
+      `).join("");
+      grid.querySelectorAll("img").forEach(attachFallback);
+    }
+
+    function filterMenu(filter) {
+      document.querySelectorAll("#menuFilterBar .filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === filter);
+      });
+      renderMenu(filter);
+    }
+
+    function renderGallery(targetId, items) {
+      const grid = document.getElementById(targetId);
+      grid.innerHTML = items.map((g) => `
+        <div class="gallery-tile" onclick="openLightbox('${g.img}', '${g.title.replace(/'/g, "\\'")}')">
+          <img data-cat="${g.cat}" src="${g.img}" alt="${g.title}" />
+          <div class="gallery-caption">${g.title}</div>
+        </div>
+      `).join("");
+      grid.querySelectorAll("img").forEach(attachFallback);
+    }
+
+    function filterGallery(cat, btn) {
+      document.querySelectorAll("#galleryFilterBar .filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const list = cat === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((g) => g.cat === cat);
+      renderGallery("fullGalleryGrid", list);
+    }
+
+    function renderReviews(targetId, items) {
+      const grid = document.getElementById(targetId);
+      grid.innerHTML = items.map((r) => `
+        <div class="review-card">
+          <div class="stars">${r.stars}</div>
+          <p class="review-quote">"${r.text}"</p>
+          <div class="review-author">
+            <span class="author-name">${r.name} • ${r.role}</span>
+            <span class="verified-badge">Verified</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ==========================================================================
+       7. NAVIGATION, DRAWER, LIGHTBOX & WHATSAPP ORDER
+       ========================================================================== */
+    function navigateTo(view) {
+      document.querySelectorAll(".page-view").forEach((v) => v.classList.remove("active"));
+      const target = document.getElementById("view-" + view);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll("[data-nav]").forEach((el) => {
+        el.classList.toggle("active", el.dataset.nav === view);
+      });
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleDrawer() {
+      const open = document.getElementById("navDrawer").classList.toggle("open");
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+      document.getElementById("hamburgerBtn").classList.toggle("open", open);
+    }
+    function closeDrawer() {
+      document.getElementById("navDrawer").classList.remove("open");
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("hamburgerBtn").classList.remove("open");
+    }
+
+    function openLightbox(src, title) {
+      const modal = document.getElementById("lightboxModal");
+      const img = document.getElementById("lightboxImg");
+      img.src = src;
+      img.alt = title;
+      document.getElementById("lightboxCaption").textContent = title;
+      modal.classList.add("open");
+    }
+    document.getElementById("lightboxClose").addEventListener("click", () => {
+      document.getElementById("lightboxModal").classList.remove("open");
+    });
+    document.getElementById("lightboxModal").addEventListener("click", (e) => {
+      if (e.target.id === "lightboxModal") e.target.classList.remove("open");
+    });
+
+    function quickOrder(item) {
+      document.getElementById("custOrder").value = `1x ${item}`;
+      navigateTo("contact");
+      showToast(`${item} added to your order form!`);
+    }
+
+    function handleBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const order = document.getElementById("custOrder").value.trim();
+      const text = encodeURIComponent(`Hello Big Pub! Name: ${name}, Phone: ${phone}, Order/Table: ${order}`);
+      window.open(`https://wa.me/255700000000?text=${text}`, "_blank", "noopener");
+      showToast(currentLang === "sw" ? "Inafungua WhatsApp..." : "Opening WhatsApp with your order!");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastMsg");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    /* ==========================================================================
+       8. SCROLL OBSERVER & INITIALIZATION
+       ========================================================================== */
+    window.addEventListener("scroll", () => {
+      document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 36);
+    });
+
+    function initScrollReveals() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initBackgroundSlideshow();
+      initBokeh();
+      renderBento();
+      renderMenu("all");
+      renderGallery("homeGalleryPreview", GALLERY_ITEMS.slice(0, 4));
+      renderGallery("fullGalleryGrid", GALLERY_ITEMS);
+      renderReviews("homeReviewsPreview", REVIEWS.slice(0, 3));
+      renderReviews("fullReviewsGrid", REVIEWS);
+      document.querySelectorAll("img").forEach(attachFallback);
+      initScrollReveals();
+      runIntro();
+    });
+  </script>
+</body>
+</html>
